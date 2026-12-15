@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zxcalc/zxonline
-          ref: 71f236265e40b670782cf0bd74b05a3155e857d7
+          ref: 4236e7c34315420f143f9fa9080783429e3d45b7
           path: zxonline
           persist-credentials: false
       - uses: actions/setup-node@v4
