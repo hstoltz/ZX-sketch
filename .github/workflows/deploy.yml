@@ -23,6 +23,26 @@ jobs:
       - run: npm ci
       - run: npx vitest run
       - run: npm run build
+      # Add the course after Workbox has finished precaching the ZX Sketch app.
+      - name: Check out the public ZX Online demo
+        uses: actions/checkout@v4
+        with:
+          repository: zxcalc/zxonline
+          ref: 8b8c80649f73d46d5561aed122a83773b3c76668
+          path: zxonline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: zxonline/package-lock.json
+      - name: Test and build ZX Online at /ZXOnline/
+        working-directory: zxonline
+        run: |
+          npm ci
+          npm run test:zx
+          npm run build:website
+          cp -R out/site ../dist/ZXOnline
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

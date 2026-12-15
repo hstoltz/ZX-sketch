@@ -6,6 +6,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
+        // This subdirectory has its own HTML pages and embedded canvas.
+        navigateFallbackDenylist: [/^\/ZXOnline(?:\/|\?|$)/i],
         // Cache app shell (HTML, CSS, JS)
         globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2}'],
         // Runtime caching for Pyodide CDN files
