@@ -38,6 +38,8 @@ jobs:
           npm run test:zx
           npm run build:website
           cp -R out/site ../dist/ZXOnline
+      - name: Include the standalone Maths in Pictures demo
+        run: cp -R MIPOnline dist/MIPOnline
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
